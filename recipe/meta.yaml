@@ -1,13 +1,13 @@
 {% set name = "mssql-django" %}
-{% set version = "1.8.0" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/mssql_django-{{ version }}.tar.gz
-  sha256: 023a3d55a85d1d0d9f38d731182c35c2fecbf6bdc7b2464ed7ebf29c9e7bbdb2
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/mssql_django-{{ version }}.tar.gz
+  sha256: c4eef774120d16ae291533e9100bb5be6cc35aef1713d7e79a7fe50b328bce64
 
 build:
   noarch: python
@@ -20,8 +20,10 @@ requirements:
     - setuptools
     - pip
   run:
+    - mssql-python >=1.15.0
+    - tzdata
     - python >={{ python_min }}
-    - django >=3.2,<6.2
+    - django >=5.2,<6.2
     - pyodbc >=3.0
     - pytz
 
